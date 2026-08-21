@@ -12,6 +12,29 @@
   }
 }
 
+/* Force bright white text on all dark background containers in light & dark modes */
+.ds-dark-box,
+.ds-code-window,
+[class*="bg-[#0b0d12]"],
+[class*="bg-[#07080b]"],
+[class*="bg-[#030508]"],
+[class*="bg-slate-900"],
+[class*="bg-slate-950"] {
+  color: #f8fafc !important;
+}
+
+.ds-dark-box p,
+.ds-dark-box span,
+.ds-dark-box div,
+.ds-code-window p,
+.ds-code-window span,
+.ds-code-window div,
+[class*="bg-[#0b0d12]"] p,
+[class*="bg-[#0b0d12]"] span:not([class*="text-"]),
+[class*="bg-[#0b0d12]"] div:not([class*="text-"]) {
+  color: #f8fafc;
+}
+
 /* Swiss Architectural Editorial Utilities */
 .font-sans {
   font-family: var(--font-sans-family);
@@ -39,6 +62,7 @@
 
 .editorial-panel-bold {
   background: var(--card-bg);
+  color: var(--semantic-fg);
   border: 2px solid var(--semantic-border-bold);
   border-radius: var(--radius-lg);
   box-shadow: 6px 6px 0px var(--semantic-primary);
@@ -52,7 +76,7 @@
 
 .ds-btn-primary {
   background-color: var(--btn-primary-bg);
-  color: var(--btn-primary-fg);
+  color: var(--btn-primary-fg) !important;
   font-family: var(--font-mono-family);
   font-weight: 700;
   padding: var(--space-3) var(--space-6);
@@ -84,7 +108,7 @@
 
 .ds-code-window {
   background-color: var(--terminal-bg);
-  color: var(--terminal-fg);
+  color: var(--terminal-fg) !important;
   border: 2px solid var(--semantic-border-bold);
   border-radius: var(--radius-md);
   font-family: var(--font-mono-family);
