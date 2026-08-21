@@ -63,7 +63,7 @@ export default function InteractiveTradingTerminal() {
   }, [selectedPair, mode]);
 
   return (
-    <section id="trading-demo" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10">
+    <section id="trading-demo" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative z-10 font-sans">
       
       {/* Section Header */}
       <div className="text-center max-w-3xl mx-auto mb-12">
@@ -134,24 +134,24 @@ export default function InteractiveTradingTerminal() {
         </div>
 
         {/* Live Ticker Display Bar (High Contrast Dark Box) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-[#0b0d12] p-4 rounded-xl border-2 border-slate-700 mb-6 font-mono">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 ds-dark-workbench p-4 rounded-xl border-2 border-slate-700 mb-6 font-mono">
           <div>
-            <span className="text-[10px] text-slate-400 block uppercase font-bold">Selected Instrument</span>
+            <span className="text-[10px] text-slate-300 block uppercase font-bold">Selected Instrument</span>
             <span className="text-sm font-bold text-white">{selectedPair}</span>
           </div>
           <div>
-            <span className="text-[10px] text-slate-400 block uppercase font-bold">Last Price</span>
+            <span className="text-[10px] text-slate-300 block uppercase font-bold">Last Price</span>
             <span className={`text-base font-bold flex items-center gap-1 ${priceChange === 'up' ? 'text-emerald-400' : 'text-rose-400'}`}>
               ${lastPrice.toLocaleString()}
               {priceChange === 'up' ? <ArrowUpRight className="w-4 h-4" /> : <ArrowDownRight className="w-4 h-4" />}
             </span>
           </div>
           <div>
-            <span className="text-[10px] text-slate-400 block uppercase font-bold">UI Latency Budget</span>
+            <span className="text-[10px] text-slate-300 block uppercase font-bold">UI Latency Budget</span>
             <span className="text-sm font-bold text-cyan-400">{mode === 'websocket' ? '9.4 ms (RAF Batched)' : '840 ms (High CPU Load)'}</span>
           </div>
           <div>
-            <span className="text-[10px] text-slate-400 block uppercase font-bold">Ticks Ingested</span>
+            <span className="text-[10px] text-slate-300 block uppercase font-bold">Ticks Ingested</span>
             <span className="text-sm font-bold text-purple-400">{tickCount.toLocaleString()} events</span>
           </div>
         </div>
@@ -160,44 +160,44 @@ export default function InteractiveTradingTerminal() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 font-mono text-xs">
           
           {/* Asks */}
-          <div className="bg-[#0b0d12] p-4 rounded-xl border-2 border-slate-700">
-            <div className="flex justify-between text-slate-400 border-b border-slate-800 pb-2 mb-2 text-[11px] font-bold">
+          <div className="ds-dark-workbench p-4 rounded-xl border-2 border-slate-700">
+            <div className="flex justify-between text-slate-300 border-b border-slate-700 pb-2 mb-2 text-[11px] font-bold">
               <span>ASK PRICE (USD)</span>
               <span>SIZE</span>
               <span>TOTAL</span>
             </div>
             <div className="space-y-1.5">
               {asks.map((ask, idx) => (
-                <div key={idx} className="flex justify-between items-center relative py-1 px-1.5 rounded bg-rose-950/40 text-rose-200">
+                <div key={idx} className="flex justify-between items-center relative py-1 px-1.5 rounded bg-rose-950/60 text-white font-bold">
                   <div
-                    className="absolute right-0 top-0 bottom-0 bg-rose-500/20 rounded pointer-events-none"
+                    className="absolute right-0 top-0 bottom-0 bg-rose-500/30 rounded pointer-events-none"
                     style={{ width: `${Math.min(100, (ask.total / 12) * 100)}%` }}
                   />
                   <span className="font-bold text-rose-400">${ask.price.toLocaleString()}</span>
-                  <span className="text-slate-200">{ask.size}</span>
-                  <span className="text-slate-400">{ask.total}</span>
+                  <span className="text-slate-100">{ask.size}</span>
+                  <span className="text-slate-300">{ask.total}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Bids */}
-          <div className="bg-[#0b0d12] p-4 rounded-xl border-2 border-slate-700">
-            <div className="flex justify-between text-slate-400 border-b border-slate-800 pb-2 mb-2 text-[11px] font-bold">
+          <div className="ds-dark-workbench p-4 rounded-xl border-2 border-slate-700">
+            <div className="flex justify-between text-slate-300 border-b border-slate-700 pb-2 mb-2 text-[11px] font-bold">
               <span>BID PRICE (USD)</span>
               <span>SIZE</span>
               <span>TOTAL</span>
             </div>
             <div className="space-y-1.5">
               {bids.map((bid, idx) => (
-                <div key={idx} className="flex justify-between items-center relative py-1 px-1.5 rounded bg-emerald-950/40 text-emerald-200">
+                <div key={idx} className="flex justify-between items-center relative py-1 px-1.5 rounded bg-emerald-950/60 text-white font-bold">
                   <div
-                    className="absolute left-0 top-0 bottom-0 bg-emerald-500/20 rounded pointer-events-none"
+                    className="absolute left-0 top-0 bottom-0 bg-emerald-500/30 rounded pointer-events-none"
                     style={{ width: `${Math.min(100, (bid.total / 12) * 100)}%` }}
                   />
                   <span className="font-bold text-emerald-400">${bid.price.toLocaleString()}</span>
-                  <span className="text-slate-200">{bid.size}</span>
-                  <span className="text-slate-400">{bid.total}</span>
+                  <span className="text-slate-100">{bid.size}</span>
+                  <span className="text-slate-300">{bid.total}</span>
                 </div>
               ))}
             </div>
@@ -206,20 +206,20 @@ export default function InteractiveTradingTerminal() {
         </div>
 
         {/* Refactoring Insights Card */}
-        <div className="bg-[#0b0d12] p-5 rounded-xl border-2 border-slate-700 text-white">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4 mb-4">
+        <div className="ds-dark-workbench p-5 rounded-xl border-2 border-slate-700 text-white">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700 pb-4 mb-4">
             <div className="flex items-center gap-2">
               <Cpu className="w-4 h-4 text-emerald-400" />
-              <span className="font-mono text-xs font-bold text-slate-100 uppercase">Architecture Benchmark: State Modernization</span>
+              <span className="font-mono text-xs font-bold text-white uppercase">Architecture Benchmark: State Modernization</span>
             </div>
 
             <div className="flex items-center gap-2 font-mono text-xs">
               <button
                 onClick={() => setRefactorView('toolkit')}
-                className={`px-3 py-1 rounded transition-all ${
+                className={`px-3 py-1 rounded transition-all font-bold ${
                   refactorView === 'toolkit'
-                    ? 'bg-emerald-500 text-slate-950 font-bold'
-                    : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                    ? 'bg-emerald-500 text-slate-950'
+                    : 'bg-slate-900 text-slate-300 hover:text-white border border-slate-700'
                 }`}
               >
                 Redux Toolkit (Ajith's Modern Refactor)
@@ -227,10 +227,10 @@ export default function InteractiveTradingTerminal() {
 
               <button
                 onClick={() => setRefactorView('saga')}
-                className={`px-3 py-1 rounded transition-all ${
+                className={`px-3 py-1 rounded transition-all font-bold ${
                   refactorView === 'saga'
-                    ? 'bg-amber-500 text-slate-950 font-bold'
-                    : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                    ? 'bg-amber-500 text-slate-950'
+                    : 'bg-slate-900 text-slate-300 hover:text-white border border-slate-700'
                 }`}
               >
                 Legacy Redux Saga
@@ -238,17 +238,17 @@ export default function InteractiveTradingTerminal() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono text-slate-200">
-            <div className="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
-              <span className="text-slate-400 block text-[10px] uppercase font-bold">BOILERPLATE REDUCTION</span>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono text-white">
+            <div className="bg-[#05070a] p-3.5 rounded-xl border border-slate-700">
+              <span className="text-slate-300 block text-[10px] uppercase font-bold">BOILERPLATE REDUCTION</span>
               <span className="text-lg font-bold text-emerald-400">{refactorView === 'toolkit' ? '-65% Code Volume' : '320+ Lines / Feature'}</span>
             </div>
-            <div className="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
-              <span className="text-slate-400 block text-[10px] uppercase font-bold">TYPE SAFETY & RELIABILITY</span>
+            <div className="bg-[#05070a] p-3.5 rounded-xl border border-slate-700">
+              <span className="text-slate-300 block text-[10px] uppercase font-bold">TYPE SAFETY & RELIABILITY</span>
               <span className="text-lg font-bold text-cyan-400">{refactorView === 'toolkit' ? '100% Strict TypeScript' : 'Implicit Any / JS'}</span>
             </div>
-            <div className="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
-              <span className="text-slate-400 block text-[10px] uppercase font-bold">CHART ENGINE LOAD</span>
+            <div className="bg-[#05070a] p-3.5 rounded-xl border border-slate-700">
+              <span className="text-slate-300 block text-[10px] uppercase font-bold">CHART ENGINE LOAD</span>
               <span className="text-lg font-bold text-purple-400">{refactorView === 'toolkit' ? 'Lightweight Charts (<40kb)' : 'Heavy TradingView Bundle'}</span>
             </div>
           </div>

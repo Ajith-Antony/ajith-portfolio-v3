@@ -12,30 +12,6 @@
   }
 }
 
-/* Force bright white text on all dark background containers in light & dark modes */
-.ds-dark-box,
-.ds-code-window,
-[class*="bg-[#0b0d12]"],
-[class*="bg-[#07080b]"],
-[class*="bg-[#030508]"],
-[class*="bg-slate-900"],
-[class*="bg-slate-950"] {
-  background-color: #0b0d12 !important;
-  color: #ffffff !important;
-}
-
-.ds-dark-box p,
-.ds-dark-box span:not([class*="text-"]),
-.ds-dark-box div:not([class*="text-"]),
-.ds-code-window p,
-.ds-code-window span:not([class*="text-"]),
-.ds-code-window div:not([class*="text-"]),
-[class*="bg-[#0b0d12]"] p,
-[class*="bg-[#0b0d12]"] span:not([class*="text-"]),
-[class*="bg-[#0b0d12]"] div:not([class*="text-"]) {
-  color: #ffffff !important;
-}
-
 /* Swiss Architectural Editorial Utilities */
 .font-sans {
   font-family: var(--font-sans-family);
@@ -49,16 +25,13 @@
   font-family: var(--font-mono-family);
 }
 
+/* High-Contrast Panel Base */
 .editorial-panel {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--card-radius);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   transition: all 0.3s ease;
-}
-
-.editorial-panel:hover {
-  border-color: var(--semantic-primary);
 }
 
 .editorial-panel-bold {
@@ -75,9 +48,48 @@
   box-shadow: 8px 8px 0px var(--semantic-primary);
 }
 
+/* Standalone Dark Workbench Box (Always Dark BG + Always White Text) */
+.ds-dark-workbench {
+  background-color: #0b0d12 !important;
+  color: #ffffff !important;
+  border: 2px solid #2d3748;
+}
+
+.ds-dark-workbench * {
+  color: inherit;
+}
+
+.ds-dark-workbench .text-muted {
+  color: #94a3b8 !important;
+}
+
+.ds-dark-workbench .text-emerald {
+  color: #34d399 !important;
+}
+
+.ds-dark-workbench .text-cyan {
+  color: #38bdf8 !important;
+}
+
+.ds-dark-workbench .text-purple {
+  color: #c084fc !important;
+}
+
+.ds-dark-workbench .text-rose {
+  color: #fb7185 !important;
+}
+
+/* Theme-Adapted Surface Box */
+.ds-surface-box {
+  background-color: var(--semantic-surface-tag);
+  color: var(--semantic-fg-tag);
+  border: 1px solid var(--semantic-border-bold);
+}
+
+/* Buttons */
 .ds-btn-primary {
   background-color: var(--btn-primary-bg);
-  color: var(--btn-primary-fg) !important;
+  color: #ffffff !important;
   font-family: var(--font-mono-family);
   font-weight: 700;
   padding: var(--space-3) var(--space-6);
@@ -108,8 +120,8 @@
 }
 
 .ds-code-window {
-  background-color: var(--terminal-bg) !important;
-  color: var(--terminal-fg) !important;
+  background-color: #0b0d12 !important;
+  color: #ffffff !important;
   border: 2px solid var(--semantic-border-bold);
   border-radius: var(--radius-md);
   font-family: var(--font-mono-family);

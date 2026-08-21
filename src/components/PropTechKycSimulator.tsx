@@ -78,7 +78,7 @@ export default function PropTechKycSimulator() {
                         ? 'bg-[var(--semantic-primary)] text-white border-black shadow-[2px_2px_0px_#000]'
                         : kycStep > s.step
                         ? 'bg-[var(--semantic-surface)] border-[var(--semantic-border-bold)] text-[var(--semantic-fg)]'
-                        : 'bg-[var(--semantic-surface-code)] border-[var(--semantic-border)] text-[var(--semantic-fg-subtle)]'
+                        : 'bg-[var(--semantic-surface-tag)] border-[var(--semantic-border)] text-[var(--semantic-fg-subtle)]'
                     }`}
                   >
                     {s.title}
@@ -86,15 +86,15 @@ export default function PropTechKycSimulator() {
                 ))}
               </div>
 
-              {/* Step Content Card (Dark Box with High Contrast White/Emerald Text) */}
-              <div className="bg-[#0b0d12] p-6 rounded-xl border-2 border-slate-700 text-white mb-6">
+              {/* Step Content Card (Always Dark Workbench Box with Bright White/Emerald Text) */}
+              <div className="ds-dark-workbench p-6 rounded-xl border-2 border-slate-700 text-white mb-6">
                 {kycStep === 1 && (
                   <div className="space-y-4 font-mono">
                     <h4 className="text-sm font-bold text-white">Step 1: Passport & Emirates ID Selection</h4>
-                    <p className="text-xs text-slate-300 leading-relaxed font-sans">
+                    <p className="text-xs text-slate-300 leading-relaxed font-sans font-medium">
                       User submits government-issued identity documents for automated OCR parsing via Shufti API pipelines.
                     </p>
-                    <div className="p-4 rounded-xl bg-slate-900 border border-dashed border-slate-700 text-center text-xs text-emerald-400 font-bold">
+                    <div className="p-4 rounded-xl bg-[#05070a] border border-dashed border-slate-700 text-center text-xs text-emerald-400 font-bold">
                       [ Simulated Passport Scan File: ajith_antony_passport_uae.pdf ]
                     </div>
                   </div>
@@ -103,7 +103,7 @@ export default function PropTechKycSimulator() {
                 {kycStep === 2 && (
                   <div className="space-y-4 font-mono">
                     <h4 className="text-sm font-bold text-white">Step 2: Biometric Liveness & Verification</h4>
-                    <p className="text-xs text-slate-300 leading-relaxed font-sans">
+                    <p className="text-xs text-slate-300 leading-relaxed font-sans font-medium">
                       Real-time face match and anti-spoofing liveness verification. Validating against Dubai Land Department (DLD) records.
                     </p>
                     {isVerifying ? (
@@ -112,7 +112,7 @@ export default function PropTechKycSimulator() {
                         <span>Verifying biometric hashes with Shufti AI engine...</span>
                       </div>
                     ) : (
-                      <div className="p-4 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200">
+                      <div className="p-4 rounded-xl bg-[#05070a] border border-slate-700 text-xs text-slate-200 font-bold">
                         Status: Documents Parsed. Click below to verify biometric match.
                       </div>
                     )}
@@ -125,10 +125,10 @@ export default function PropTechKycSimulator() {
                       <CheckCircle2 className="w-5 h-5" />
                       <span>Shufti KYC Verification Complete!</span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed font-sans">
+                    <p className="text-xs text-slate-300 leading-relaxed font-sans font-medium">
                       Signed compliance payload generated. Power of Attorney (POA) and high-value digital property valuation enabled.
                     </p>
-                    <div className="p-3 bg-slate-900 rounded-xl border border-slate-700 text-[11px] text-emerald-300 font-bold break-all">
+                    <div className="p-3 bg-[#05070a] rounded-xl border border-slate-700 text-[11px] text-emerald-300 font-bold break-all">
                       TOKEN: shufti_live_uae_998124_auth_verified_poa
                     </div>
                   </div>
@@ -182,7 +182,7 @@ export default function PropTechKycSimulator() {
                   step="250000"
                   value={propertyValue}
                   onChange={(e) => setPropertyValue(Number(e.target.value))}
-                  className="w-full accent-[var(--semantic-primary)] bg-[var(--semantic-surface-code)] rounded-lg cursor-pointer"
+                  className="w-full accent-[var(--semantic-primary)] bg-[var(--semantic-surface-tag)] rounded-lg cursor-pointer"
                 />
                 <div className="text-right text-[var(--semantic-primary)] font-bold text-sm mt-1">
                   AED {propertyValue.toLocaleString()}

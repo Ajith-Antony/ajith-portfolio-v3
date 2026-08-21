@@ -90,7 +90,7 @@ export default function InteractiveResumeModal({ isOpen, onClose }: ResumeModalP
             <h2 className="font-mono text-xs uppercase font-bold text-[var(--semantic-fg-subtle)] tracking-wider mb-2">
               PROFESSIONAL SUMMARY
             </h2>
-            <p className="bg-[var(--semantic-surface-code)] p-4 rounded-xl border border-[var(--semantic-border-bold)] text-[var(--semantic-fg)] text-xs sm:text-sm leading-relaxed">
+            <p className="bg-[var(--semantic-surface)] p-4 rounded-xl border border-[var(--semantic-border-bold)] text-[var(--semantic-fg)] text-xs sm:text-sm leading-relaxed font-medium">
               {PERSONAL_INFO.summary}
             </p>
           </div>

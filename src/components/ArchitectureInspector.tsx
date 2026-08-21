@@ -76,10 +76,10 @@ export default function ArchitectureInspector() {
           <p className="text-xs text-[var(--semantic-fg-muted)] mt-1 font-sans font-medium">{activeSnippet.description}</p>
         </div>
 
-        {/* Code View Box (Pitch Dark Code Box with Crisp White Text) */}
-        <div className="bg-[#0b0d12] p-5 sm:p-6 rounded-xl border-2 border-slate-700 overflow-x-auto font-mono text-xs text-slate-100 leading-relaxed max-h-[500px]">
+        {/* Code View Box (Explicit Dark Workbench Container with Bright White Code Text) */}
+        <div className="ds-dark-workbench p-5 sm:p-6 rounded-xl border-2 border-slate-700 overflow-x-auto font-mono text-xs text-white leading-relaxed max-h-[500px]">
           <pre>
-            <code>{activeSnippet.code}</code>
+            <code className="text-white font-bold">{activeSnippet.code}</code>
           </pre>
         </div>
 
