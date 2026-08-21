@@ -20,19 +20,20 @@
 [class*="bg-[#030508]"],
 [class*="bg-slate-900"],
 [class*="bg-slate-950"] {
-  color: #f8fafc !important;
+  background-color: #0b0d12 !important;
+  color: #ffffff !important;
 }
 
 .ds-dark-box p,
-.ds-dark-box span,
-.ds-dark-box div,
+.ds-dark-box span:not([class*="text-"]),
+.ds-dark-box div:not([class*="text-"]),
 .ds-code-window p,
-.ds-code-window span,
-.ds-code-window div,
+.ds-code-window span:not([class*="text-"]),
+.ds-code-window div:not([class*="text-"]),
 [class*="bg-[#0b0d12]"] p,
 [class*="bg-[#0b0d12]"] span:not([class*="text-"]),
 [class*="bg-[#0b0d12]"] div:not([class*="text-"]) {
-  color: #f8fafc;
+  color: #ffffff !important;
 }
 
 /* Swiss Architectural Editorial Utilities */
@@ -107,11 +108,25 @@
 }
 
 .ds-code-window {
-  background-color: var(--terminal-bg);
+  background-color: var(--terminal-bg) !important;
   color: var(--terminal-fg) !important;
   border: 2px solid var(--semantic-border-bold);
   border-radius: var(--radius-md);
   font-family: var(--font-mono-family);
+}
+
+.ds-tag {
+  background-color: var(--tag-bg);
+  color: var(--tag-fg);
+  border: 1px solid var(--semantic-border-bold);
+  font-family: var(--font-mono-family);
+  font-weight: 700;
+}
+
+.ds-gradient-text {
+  background: linear-gradient(135deg, var(--semantic-primary) 0%, var(--semantic-secondary) 50%, var(--semantic-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* Kinetic Ticker Marquee */

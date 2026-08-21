@@ -6,10 +6,6 @@
   --magazine-header-bg: var(--semantic-bg);
   --magazine-header-border: var(--semantic-border-bold);
 
-  /* Dual Column Split Layout */
-  --split-pinned-bg: var(--semantic-surface);
-  --split-pinned-border: var(--semantic-border);
-
   /* Card Component Tokens */
   --card-bg: var(--semantic-surface-card);
   --card-border: var(--semantic-border);
@@ -23,10 +19,14 @@
   --btn-secondary-bg: var(--semantic-surface);
   --btn-secondary-fg: var(--semantic-fg);
 
-  /* Code Window Tokens */
-  --terminal-bg: var(--semantic-surface-code);
-  --terminal-fg: #f8fafc;
+  /* Code Window & Terminal Tokens */
+  --terminal-bg: var(--semantic-surface-terminal);
+  --terminal-fg: var(--semantic-fg-terminal);          /* Always #ffffff */
   --terminal-border: var(--semantic-border-bold);
+
+  /* Tech Tag Pill Tokens */
+  --tag-bg: var(--semantic-surface-tag);
+  --tag-fg: var(--semantic-fg-tag);
 
   /* Editorial Drop Cap & Quotes */
   --drop-cap-size: 4rem;

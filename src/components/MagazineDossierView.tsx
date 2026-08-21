@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, CheckCircle2, Globe, Building2, Sparkles, Layers, FileCode2, Zap, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Building2, Sparkles, Layers, FileCode2, Zap, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO, EXPERIENCES, FEATURED_PROJECTS } from '../data/resumeData';
 
 interface DossierProps {
@@ -82,7 +82,7 @@ export default function MagazineDossierView({ onOpenResume, onSwitchToWorkbench 
                 { label: 'Core Web Vitals', val: '99/100 Optimized LCP' },
               ].map((row, idx) => (
                 <div key={idx} className="flex justify-between items-center border-b border-[var(--semantic-border)] pb-2">
-                  <span className="text-[var(--semantic-fg-subtle)]">{row.label}</span>
+                  <span className="text-[var(--semantic-fg-subtle)] font-bold">{row.label}</span>
                   <span className="font-bold text-[var(--semantic-fg)]">{row.val}</span>
                 </div>
               ))}
@@ -121,9 +121,9 @@ export default function MagazineDossierView({ onOpenResume, onSwitchToWorkbench 
                 >
                   <div className="flex justify-between items-center mb-1">
                     <span className="text-sm font-bold">{exp.company}</span>
-                    <span className="text-[10px] px-2 py-0.5 bg-[var(--semantic-surface)] border border-[var(--semantic-border)]">{exp.badge}</span>
+                    <span className="text-[10px] px-2 py-0.5 ds-tag">{exp.badge}</span>
                   </div>
-                  <div className="text-[11px] text-[var(--semantic-fg-subtle)]">{exp.role} • {exp.period}</div>
+                  <div className="text-[11px] text-[var(--semantic-fg-subtle)] font-bold">{exp.role} • {exp.period}</div>
                 </button>
               );
             })}
@@ -137,9 +137,9 @@ export default function MagazineDossierView({ onOpenResume, onSwitchToWorkbench 
                 <div>
                   <span className="font-mono text-xs font-bold text-[var(--semantic-primary)] uppercase">{activeExp.company}</span>
                   <h3 className="text-2xl font-extrabold text-[var(--semantic-fg)]">{activeExp.role}</h3>
-                  <p className="text-xs font-mono text-[var(--semantic-fg-subtle)] mt-1">{activeExp.tagline}</p>
+                  <p className="text-xs font-mono text-[var(--semantic-fg-subtle)] font-bold mt-1">{activeExp.tagline}</p>
                 </div>
-                <div className="font-mono text-xs text-right text-[var(--semantic-fg-muted)] shrink-0">
+                <div className="font-mono text-xs text-right text-[var(--semantic-fg-muted)] font-bold shrink-0">
                   <div>{activeExp.period}</div>
                   <div>{activeExp.location}</div>
                 </div>
@@ -148,16 +148,16 @@ export default function MagazineDossierView({ onOpenResume, onSwitchToWorkbench 
               {/* Empirical Metrics */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
                 {activeExp.metrics.map((m, idx) => (
-                  <div key={idx} className="p-3 bg-[var(--semantic-surface-code)] border border-[var(--semantic-border-bold)] text-[var(--semantic-fg)] font-bold text-center">
+                  <div key={idx} className="p-3 ds-tag text-center rounded-md">
                     {m}
                   </div>
                 ))}
               </div>
 
               {/* Accomplishments */}
-              <div className="space-y-3 text-sm text-[var(--semantic-fg-muted)] leading-relaxed">
+              <div className="space-y-3 text-sm text-[var(--semantic-fg-muted)] leading-relaxed font-medium">
                 {activeExp.highlights.map((bullet, idx) => (
-                  <div key={idx} className="flex items-start gap-3 bg-[var(--semantic-surface)] p-3 border border-[var(--semantic-border)] rounded-md">
+                  <div key={idx} className="flex items-start gap-3 bg-[var(--semantic-surface)] p-3.5 border-2 border-[var(--semantic-border-bold)] rounded-md">
                     <CheckCircle2 className="w-4 h-4 text-[var(--semantic-primary)] shrink-0 mt-0.5" />
                     <span>{bullet}</span>
                   </div>
@@ -169,7 +169,7 @@ export default function MagazineDossierView({ onOpenResume, onSwitchToWorkbench 
                 <span className="font-mono text-xs text-[var(--semantic-fg-subtle)] uppercase block mb-2 font-bold">Tech Stack & Architecture:</span>
                 <div className="flex flex-wrap gap-2 font-mono text-xs">
                   {activeExp.techStack.map((tech, idx) => (
-                    <span key={idx} className="px-3 py-1 bg-[var(--semantic-surface-code)] text-[var(--semantic-fg)] border border-[var(--semantic-border-bold)] font-bold">
+                    <span key={idx} className="px-3 py-1 ds-tag rounded-md">
                       {tech}
                     </span>
                   ))}
@@ -198,15 +198,15 @@ export default function MagazineDossierView({ onOpenResume, onSwitchToWorkbench 
               <div>
                 <div className="flex justify-between items-center mb-3 font-mono text-xs font-bold">
                   <span className="text-[var(--semantic-primary)]">{project.domain}</span>
-                  <span className="px-2 py-0.5 bg-[var(--semantic-primary-bg)] text-[var(--semantic-primary)] border border-[var(--semantic-primary)]">{project.impactScore}</span>
+                  <span className="px-2.5 py-1 ds-tag rounded">{project.impactScore}</span>
                 </div>
                 <h3 className="text-xl font-extrabold text-[var(--semantic-fg)] mb-3">{project.title}</h3>
-                <p className="text-xs text-[var(--semantic-fg-muted)] leading-relaxed mb-6">{project.summary}</p>
+                <p className="text-xs text-[var(--semantic-fg-muted)] leading-relaxed font-medium mb-6">{project.summary}</p>
               </div>
 
               <div className="border-t border-[var(--semantic-border)] pt-4 flex flex-wrap gap-1.5 font-mono text-[11px]">
                 {project.tech.map((t, idx) => (
-                  <span key={idx} className="px-2.5 py-1 bg-[var(--semantic-surface-code)] text-[var(--semantic-fg)] border border-[var(--semantic-border)]">
+                  <span key={idx} className="px-2.5 py-1 ds-tag rounded">
                     {t}
                   </span>
                 ))}

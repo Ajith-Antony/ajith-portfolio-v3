@@ -8,18 +8,23 @@
   --semantic-bg-alt: var(--color-ink-900);
   --semantic-surface: var(--color-ink-900);
   --semantic-surface-card: #141722;
-  --semantic-surface-code: #07080b;
+  
+  /* Code & Tag Surfaces */
+  --semantic-surface-terminal: #07080b;                /* Live Dark Terminal */
+  --semantic-fg-terminal: #ffffff;                      /* Always White Text in Terminal */
+  --semantic-surface-tag: #1a1e2b;                      /* Tech Tag Pill BG */
+  --semantic-fg-tag: #f8fafc;                           /* Tech Tag Pill Text */
 
   --semantic-fg: #f8fafc;
   --semantic-fg-muted: #94a3b8;
   --semantic-fg-subtle: #64748b;
 
   --semantic-primary: var(--color-vermilion-500);       /* Solar Ochre Vermilion */
-  --semantic-primary-bg: rgba(255, 59, 0, 0.12);
+  --semantic-primary-bg: rgba(255, 59, 0, 0.15);
   --semantic-secondary: var(--color-cobalt-400);        /* Deep Cobalt */
-  --semantic-secondary-bg: rgba(96, 165, 250, 0.12);
+  --semantic-secondary-bg: rgba(96, 165, 250, 0.15);
   --semantic-accent: var(--color-amber-500);           /* Champagne Amber */
-  --semantic-accent-bg: rgba(217, 119, 6, 0.12);
+  --semantic-accent-bg: rgba(217, 119, 6, 0.15);
 
   --semantic-border: rgba(255, 255, 255, 0.1);
   --semantic-border-bold: rgba(255, 255, 255, 0.25);
@@ -34,21 +39,26 @@
   --semantic-bg-alt: var(--color-cream-100);
   --semantic-surface: #ffffff;
   --semantic-surface-card: #ffffff;
-  --semantic-surface-code: #0b0d12;                     /* Pitch Black for Code */
+  
+  /* Code & Tag Surfaces */
+  --semantic-surface-terminal: #0b0d12;                 /* Live Dark Terminal Box */
+  --semantic-fg-terminal: #ffffff;                      /* ALWAYS WHITE TEXT IN TERMINAL */
+  --semantic-surface-tag: #e8e4d8;                      /* Soft Architectural Tag Pill */
+  --semantic-fg-tag: #0b0d12;                           /* High-Contrast Pitch Black Text */
 
   --semantic-fg: #0b0d12;
-  --semantic-fg-muted: #3d465e;
-  --semantic-fg-subtle: #64748b;
+  --semantic-fg-muted: #2d3748;                         /* Dark Slate 700 for high readability */
+  --semantic-fg-subtle: #4a5568;                        /* Slate 600 */
 
   --semantic-primary: var(--color-vermilion-600);       /* Solar Ochre Vermilion */
-  --semantic-primary-bg: rgba(224, 52, 0, 0.08);
+  --semantic-primary-bg: rgba(224, 52, 0, 0.1);
   --semantic-secondary: var(--color-cobalt-600);        /* Deep Electric Cobalt */
-  --semantic-secondary-bg: rgba(29, 78, 216, 0.08);
+  --semantic-secondary-bg: rgba(29, 78, 216, 0.1);
   --semantic-accent: var(--color-amber-500);           /* Champagne Amber */
-  --semantic-accent-bg: rgba(217, 119, 6, 0.08);
+  --semantic-accent-bg: rgba(217, 119, 6, 0.1);
 
-  --semantic-border: rgba(11, 13, 18, 0.12);
-  --semantic-border-bold: rgba(11, 13, 18, 0.8);        /* High-contrast ink line */
+  --semantic-border: rgba(11, 13, 18, 0.15);
+  --semantic-border-bold: #0b0d12;                      /* High-contrast ink line */
   --semantic-border-active: var(--color-vermilion-600);
 
   --semantic-ring: var(--color-vermilion-600);
